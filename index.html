@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>تيا — خمّن المنتج الجديد</title>
+<style>
+  :root{
+    --maroon:#6B2D25; --maroon-deep:#54201A; --maroon-soft:#7A382F;
+    --brick:#9E3A29; --cream:#EAD9BB; --cream-soft:#F4E9D4; --tan:#C2A985; --gold:#CDA862;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"SF Arabic","Geeza Pro","Noto Sans Arabic",Tahoma,system-ui,sans-serif;
+    background:radial-gradient(130% 100% at 50% 0%, var(--maroon-soft) 0%, var(--maroon) 45%, var(--maroon-deep) 100%);
+    color:var(--cream);min-height:100%;display:flex;align-items:center;justify-content:center;
+    padding:22px;overflow:hidden;
+  }
+  .stage{position:relative;width:100%;max-width:540px;background:rgba(0,0,0,.10);border-radius:22px;
+    padding:46px 34px 34px;box-shadow:0 26px 60px -28px rgba(0,0,0,.55);overflow:hidden}
+
+  .langtog{display:flex;justify-content:center;gap:8px;margin:0 0 18px}
+  .langtog button{font-family:inherit;font-size:14px;font-weight:800;padding:7px 16px;border-radius:20px;
+    border:1.5px solid rgba(234,217,187,.5);background:transparent;color:var(--cream);cursor:pointer}
+  .langtog button.on{background:var(--cream);color:var(--maroon-deep);border-color:var(--cream)}
+
+  .logo{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:22px}
+  .logo .line{width:128px;height:1.5px;background:var(--cream);opacity:.9}
+  .logo .name{font-size:50px;font-weight:800;color:var(--cream-soft);letter-spacing:1px;line-height:1}
+
+  h1{font-size:29px;font-weight:800;text-align:center;color:var(--cream-soft);line-height:1.4}
+  .sub{font-size:16px;color:var(--tan);text-align:center;margin-top:12px;line-height:1.8}
+  .brandline{text-align:center;color:var(--tan);font-size:14px;letter-spacing:2px;margin-top:22px;opacity:.85}
+  .q{font-size:24px;font-weight:800;text-align:center;color:var(--cream-soft);margin:4px 0 24px;line-height:1.5}
+
+  .btn{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;font-size:20px;font-weight:800;
+    padding:20px;border-radius:14px;color:var(--maroon-deep);
+    background:linear-gradient(180deg,var(--cream-soft),var(--cream) 60%,#DCC8A4);
+    box-shadow:0 10px 22px -10px rgba(0,0,0,.5);transition:transform .12s ease, filter .12s ease}
+  .btn:active{transform:translateY(2px) scale(.99);filter:brightness(1.04)}
+  .btn.lg{margin-top:26px;padding:22px}
+  .btn.ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(234,217,187,.55);box-shadow:none}
+
+  .options{display:flex;flex-direction:column;gap:14px}
+  .opt{width:100%;cursor:pointer;font-family:inherit;font-size:21px;font-weight:700;color:var(--cream-soft);
+    background:linear-gradient(180deg,var(--maroon-soft),var(--maroon));border:1.5px solid rgba(234,217,187,.5);
+    padding:22px 20px;border-radius:14px;text-align:center;
+    transition:transform .12s ease, border-color .12s ease, background .12s ease}
+  .opt:active{transform:scale(.98);border-color:var(--cream);background:var(--brick)}
+
+  .result{text-align:center;padding:10px 0}
+  .result h2{font-size:30px;font-weight:800;margin-bottom:14px;color:var(--cream-soft)}
+  .wcap{color:var(--tan);font-size:14px;margin-bottom:6px}
+  .pts{background:rgba(205,168,98,.12);border-radius:14px;padding:22px;font-size:26px;font-weight:800;color:var(--gold);line-height:1.4;margin-bottom:14px;min-height:74px;display:flex;align-items:center;justify-content:center}
+  .secret{font-size:21px;font-weight:800;color:var(--cream-soft);margin-bottom:14px;line-height:1.5}
+  .nudge{font-size:19px;color:var(--cream);line-height:1.9;margin:6px 4px 8px}
+  .nudge b{color:var(--gold)}
+  .show-cashier{font-size:15px;color:var(--tan);margin-top:6px}
+
+  .gear{position:absolute;top:15px;inset-inline-start:15px;width:34px;height:34px;border:none;background:transparent;cursor:pointer;color:var(--tan);opacity:.55;font-size:20px;line-height:1;z-index:4}
+  .gear:active{opacity:1}
+  .counter{position:absolute;top:18px;inset-inline-end:18px;z-index:4;font-size:12px;color:var(--cream);background:rgba(0,0,0,.20);border:1px solid rgba(234,217,187,.35);padding:4px 11px;border-radius:20px;font-weight:700}
+
+  .panel{position:absolute;inset:0;background:var(--maroon);padding:26px 24px;overflow-y:auto;display:none;z-index:6}
+  .panel.on{display:block}
+  .panel h3{font-size:22px;color:var(--cream-soft);margin-bottom:18px;text-align:center;font-weight:800}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:14px;font-weight:700;color:var(--cream);margin-bottom:6px}
+  .field input{width:100%;font-family:inherit;font-size:17px;padding:13px 14px;border:1.5px solid rgba(234,217,187,.4);border-radius:11px;background:rgba(0,0,0,.18);color:var(--cream-soft)}
+  .optrow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .optrow input[type=text]{flex:1}
+  .optrow input[type=number]{width:78px;flex:none;text-align:center}
+  .optrow input[type=radio]{width:22px;height:22px;accent-color:var(--brick);flex:none}
+  .optrow .corr{font-size:12px;color:var(--tan);min-width:54px;text-align:center}
+  .panel .save{margin-top:8px}
+  .panel .ghost{margin-top:10px}
+  .hint{font-size:12.5px;color:var(--tan);line-height:1.7;margin-top:4px}
+
+  .lock{position:absolute;inset:0;background:var(--maroon);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;z-index:7}
+  .lock.on{display:flex}
+  .lock input{font-size:28px;text-align:center;letter-spacing:14px;width:200px;padding:14px;border:1.5px solid rgba(234,217,187,.4);border-radius:13px;direction:ltr;background:rgba(0,0,0,.18);color:var(--cream-soft)}
+
+  .screen{display:none}.screen.on{display:block}
+
+  #burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  .conf{position:absolute;top:-12px;width:9px;height:9px;border-radius:2px;animation:fall 1.5s ease-in forwards}
+  @keyframes fall{to{transform:translateY(620px) rotate(360deg);opacity:0}}
+  @media (prefers-reduced-motion: reduce){ .conf{animation:none} }
+</style>
+</head>
+<body>
+<div class="stage">
+  <button class="gear" id="gear" aria-label="settings">⚙</button>
+  <span class="counter" id="counter"></span>
+  <div id="burst"></div>
+
+  <section class="screen on" id="s-start">
+    <div class="langtog">
+      <button id="btn-ar" onclick="setLang('ar')">عربي</button>
+      <button id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+    <div class="logo"><span class="line"></span><span class="name">تيا</span><span class="line"></span></div>
+    <h1 id="t-title"></h1>
+    <p class="sub" id="t-sub"></p>
+    <button class="btn lg" id="t-start" onclick="go('play')"></button>
+    <p class="brandline" id="t-brand"></p>
+  </section>
+
+  <section class="screen" id="s-play">
+    <p class="q" id="qtext"></p>
+    <div class="options" id="opts"></div>
+  </section>
+
+  <section class="screen" id="s-result"></section>
+
+  <div class="panel" id="panel"></div>
+
+  <div class="lock" id="lock">
+    <h3 id="t-pinTitle" style="color:var(--cream-soft);font-size:20px;font-weight:800"></h3>
+    <input type="tel" id="pin" maxlength="4" inputmode="numeric" placeholder="••••">
+    <button class="btn" id="t-pinBtn" style="max-width:200px" onclick="checkPin()"></button>
+    <p class="hint" id="t-pinHint"></p>
+  </div>
+</div>
+
+<script>
+const PIN_CODE="0000";
+const RESET_HOUR=5;
+const getEl=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/"/g,'&quot;');
+
+/* ===== الترجمة (نصوص ثابتة) ===== */
+const T={
+  ar:{
+    title:"خمّن المنتج الجديد", sub:"توقّع المنتج اللي بننزله قريب 👀", start:"نبدأ",
+    brand:"شاهــــــينا ثقافــــــتنا",
+    winTitle:"توقّعك صح! 🤍", won:"مبروك! ربحت", secret:"خلها سر بينا وبينك 😉",
+    showCashier:"ورِّ الكاشير هذي الشاشة عشان يضيفها لك",
+    loseTitle:"ولا يهمك! 😉",
+    loseMsg:"المنتج الجديد لسا سر بس فيه تلميحه تنتظرك 👀<br>تابعنا في <b>إنستقرام</b> و<b>تيك توك</b> واكتشفه قبل الكل 😉",
+    done:"تم",
+    settings:"إعدادات اللعبة", lblQuestion:"السؤال", lblOptions:"الخيارات — اختر الإجابة الصحيحة",
+    correct:"الصحيحة", lblPrizes:"الجوائز ونِسَبها (الفايز يطلع له وحدة بالحظ)",
+    prize:"الجائزة", chanceNote:"النِّسَب تتوزّع تلقائيًا حتى لو ما طلعت ١٠٠٪.",
+    save:"حفظ", resetC:"تصفير عدّاد اليوم", back:"رجوع",
+    pinTitle:"ادخل الرمز", pinBtn:"دخول", pinHint:"الرمز الافتراضي: 0000", wrong:"غلط",
+  },
+  en:{
+    title:"Guess the New Product", sub:"Guess what we're launching soon 👀", start:"Start",
+    brand:"Our Tea · Our Culture",
+    winTitle:"You guessed right! 🤍", won:"Congrats! You won", secret:"Keep it between us 😉",
+    showCashier:"Show this screen to the cashier to claim it",
+    loseTitle:"No worries! 😉",
+    loseMsg:"The new product is still a secret — but a hint is waiting for you 👀<br>Follow us on <b>Instagram</b> & <b>TikTok</b> to find out first 😉",
+    done:"Done",
+    settings:"Game Settings", lblQuestion:"Question", lblOptions:"Options — pick the correct one",
+    correct:"Correct", lblPrizes:"Prizes & chances (winner gets one at random)",
+    prize:"Prize", chanceNote:"Chances are auto-normalized even if they don't total 100%.",
+    save:"Save", resetC:"Reset today's counter", back:"Back",
+    pinTitle:"Enter PIN", pinBtn:"Enter", pinHint:"Default PIN: 0000", wrong:"Wrong",
+  }
+};
+
+/* ===== المحتوى (ثنائي اللغة، يتحكم فيه المدير) ===== */
+const DEFAULT_S={
+  question:{ar:"وش المنتج الجديد اللي بننزله قريب؟", en:"What's the new product we're launching soon?"},
+  options:[
+    {ar:"نرجع كيك البرتقال", en:"Bring back Orange Cake"},
+    {ar:"كيك تمر", en:"Date Cake"},
+    {ar:"تشيز كيك بدبس التمر", en:"Date Molasses Cheesecake"},
+    {ar:"نرجع كيك الرخام", en:"Bring back Marble Cake"},
+  ],
+  correct:0,
+  prizes:[
+    {ar:"٥٠ نقطة ولاء", en:"50 loyalty points", weight:40},
+    {ar:"خصم ١٠٪", en:"10% off", weight:25},
+    {ar:"خصم ٢٠٪", en:"20% off", weight:15},
+    {ar:"٦٠ نقطة ولاء", en:"60 loyalty points", weight:15},
+    {ar:"تجربة مجانية", en:"Free drink", weight:5},
+  ],
+};
+let S = Object.assign({}, DEFAULT_S);
+const savedS=lsGet('teaya_settings'); if(savedS) S=Object.assign({}, DEFAULT_S, savedS);
+
+let lang = lsGet('teaya_lang') || 'ar';
+const tx=o=> o ? (o[lang]||o.ar||'') : '';
+
+/* ===== تخزين دائم آمن ===== */
+function lsGet(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function bizDay(){ const d=new Date(Date.now()-RESET_HOUR*3600*1000); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+
+let correctToday=0;
+function checkRollover(){ const today=bizDay(); const d=lsGet('teaya_daily');
+  if(d && d.day===today){ correctToday=d.count||0; } else { correctToday=0; lsSet('teaya_daily',{day:today,count:0}); } }
+checkRollover();
+
+/* ===== اللغة ===== */
+function setLang(l){ lang=l; lsSet('teaya_lang',l); applyLang(); }
+function applyLang(){
+  const t=T[lang];
+  document.documentElement.dir = lang==='ar'?'rtl':'ltr';
+  document.documentElement.lang = lang;
+  getEl('t-title').textContent=t.title;
+  getEl('t-sub').innerHTML=t.sub;
+  getEl('t-start').textContent=t.start;
+  getEl('t-brand').textContent=t.brand;
+  getEl('t-pinTitle').textContent=t.pinTitle;
+  getEl('t-pinBtn').textContent=t.pinBtn;
+  getEl('t-pinHint').textContent=t.pinHint;
+  getEl('btn-ar').classList.toggle('on',lang==='ar');
+  getEl('btn-en').classList.toggle('on',lang==='en');
+  updateCounter();
+}
+
+/* ===== التنقل ===== */
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  getEl('s-'+name).classList.add('on');
+  if(name==='play') renderPlay();
+  if(name==='start'){ checkRollover(); updateCounter(); }
+}
+function showResult(out){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); out.classList.add('on'); }
+function updateCounter(){ getEl('counter').textContent='✦ '+correctToday; }
+
+function renderPlay(){
+  getEl('qtext').textContent=tx(S.question);
+  const box=getEl('opts'); box.innerHTML='';
+  S.options.forEach((o,i)=>{ const label=(o&&o[lang]||'').trim(); if(!label) return;
+    const b=document.createElement('button'); b.className='opt'; b.textContent=label; b.onclick=()=>answer(i); box.appendChild(b); });
+}
+
+/* ===== سحب الجائزة بالحظ حسب النِّسَب ===== */
+function pickPrize(){
+  const list=S.prizes.filter(p=>p && (p[lang]||'').trim() && p.weight>0);
+  if(!list.length){ const any=S.prizes.filter(p=>p&&(p[lang]||'').trim()); return any[0]||{ar:'٥٠ نقطة ولاء',en:'50 points'}; }
+  const total=list.reduce((s,p)=>s+p.weight,0); let r=Math.random()*total;
+  for(const p of list){ if(r<p.weight) return p; r-=p.weight; } return list[list.length-1];
+}
+
+function answer(i){
+  const out=getEl('s-result'); const t=T[lang];
+  if(i===S.correct){
+    correctToday++; lsSet('teaya_daily',{day:bizDay(),count:correctToday});
+    const prize=pickPrize();
+    out.className='screen on result';
+    out.innerHTML=`
+      <h2>${t.winTitle}</h2>
+      <div class="wcap">${t.won}</div>
+      <div class="pts" id="rollBox">…</div>
+      <div id="winTail" style="opacity:0;transition:opacity .4s">
+        <div class="secret">${t.secret}</div>
+        <div class="show-cashier">${t.showCashier}</div>
+        <button class="btn lg" onclick="finish()">${t.done}</button>
+      </div>`;
+    showResult(out); rollPrize(prize);
+  } else {
+    out.className='screen on result';
+    out.innerHTML=`<h2>${t.loseTitle}</h2><p class="nudge">${t.loseMsg}</p><button class="btn lg" onclick="finish()">${t.done}</button>`;
+    showResult(out);
+  }
+}
+function finish(){ updateCounter(); go('start'); }
+
+function rollPrize(prize){
+  const box=getEl('rollBox');
+  const labels=S.prizes.filter(p=>p&&(p[lang]||'').trim()).map(p=>p[lang]);
+  if(!labels.length){ box.textContent=tx(prize); getEl('winTail').style.opacity=1; confetti(); return; }
+  let n=0; const ticks=16;
+  const iv=setInterval(()=>{ box.textContent=labels[Math.floor(Math.random()*labels.length)];
+    if(++n>=ticks){ clearInterval(iv); box.textContent='🎉 '+tx(prize); confetti(); getEl('winTail').style.opacity=1; } },80);
+}
+
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const host=getEl('burst'); const cols=['#EAD9BB','#CDA862','#9E3A29','#C2A985'];
+  for(let k=0;k<18;k++){ const c=document.createElement('span'); c.className='conf';
+    c.style.left=Math.random()*100+'%'; c.style.background=cols[k%cols.length];
+    c.style.animationDelay=(Math.random()*.3)+'s'; c.style.animationDuration=(1.2+Math.random()*.8)+'s';
+    host.appendChild(c); setTimeout(()=>c.remove(),2200); }
+}
+
+/* ===== الإعدادات ===== */
+getEl('gear').onclick=()=>{ getEl('lock').classList.add('on'); const p=getEl('pin'); p.value=''; p.focus(); };
+function checkPin(){ if(getEl('pin').value===PIN_CODE){ getEl('lock').classList.remove('on'); openPanel(); }
+  else { getEl('pin').value=''; getEl('pin').placeholder=T[lang].wrong; } }
+
+function openPanel(){
+  const t=T[lang];
+  let optRows='';
+  for(let i=0;i<4;i++){ const o=S.options[i]||{ar:'',en:''};
+    optRows+=`<div class="optrow"><input type="radio" name="corr" value="${i}" ${S.correct===i?'checked':''}>
+      <span class="corr">${t.correct}</span>
+      <input type="text" id="opt-${i}" value="${esc(o[lang]||'')}" placeholder="${i+1}"></div>`; }
+  let przRows='';
+  for(let i=0;i<6;i++){ const p=S.prizes[i]||{ar:'',en:'',weight:''};
+    przRows+=`<div class="optrow"><input type="text" id="prz-${i}" value="${esc(p[lang]||'')}" placeholder="${t.prize} ${i+1}">
+      <input type="number" id="pw-${i}" min="0" value="${p.weight!==undefined&&p.weight!==''?p.weight:''}" placeholder="%"></div>`; }
+  getEl('panel').innerHTML=`
+    <h3>${t.settings}</h3>
+    <div class="field"><label>${t.lblQuestion}</label><input type="text" id="f-question" value="${esc(tx(S.question))}"></div>
+    <div class="field"><label>${t.lblOptions}</label>${optRows}</div>
+    <div class="field"><label>${t.lblPrizes}</label>${przRows}<p class="hint">${t.chanceNote}</p></div>
+    <button class="btn save" onclick="saveSettings()">${t.save}</button>
+    <button class="btn ghost" onclick="resetCounter()">${t.resetC}</button>
+    <button class="btn ghost" onclick="closePanel()">${t.back}</button>`;
+  getEl('panel').classList.add('on');
+}
+function closePanel(){ getEl('panel').classList.remove('on'); }
+
+function saveSettings(){
+  S.question[lang]=getEl('f-question').value.trim()||S.question[lang];
+  for(let i=0;i<4;i++){ if(!S.options[i]) S.options[i]={ar:'',en:''}; S.options[i][lang]=getEl('opt-'+i).value; }
+  const chosen=document.querySelector('input[name=corr]:checked'); S.correct=chosen?parseInt(chosen.value,10):0;
+  for(let i=0;i<6;i++){ if(!S.prizes[i]) S.prizes[i]={ar:'',en:'',weight:0};
+    S.prizes[i][lang]=getEl('prz-'+i).value;
+    const w=parseInt(getEl('pw-'+i).value,10); S.prizes[i].weight=isNaN(w)?0:Math.max(0,w); }
+  lsSet('teaya_settings',S); closePanel(); go('start');
+}
+function resetCounter(){ correctToday=0; lsSet('teaya_daily',{day:bizDay(),count:0}); updateCounter(); }
+
+applyLang();
+updateCounter();
+</script>
+</body>
+</html>
